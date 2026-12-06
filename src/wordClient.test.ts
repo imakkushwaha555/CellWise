@@ -4,7 +4,18 @@ import { computeCell, formatResult, toGrid } from "./wordClient.ts";
 
 const grid = toGrid([["10", "20"], ["30", "$40"]]);
 assert.deepEqual(grid, [[10, 20], [30, 40]]);
-assert.equal(formatResult(10 / 3), "3.3333333333");
+assert.equal(formatResult(10 / 3), "3.333333");
+assert.equal(formatResult(10 / 3, { decimals: 2 }), "3.33");
+assert.equal(formatResult(10 / 3, { decimals: 0 }), "3");
+assert.equal(formatResult(1234567.89, { decimals: 2, grouping: "international" }), "1,234,567.89");
+assert.equal(formatResult(1234567.89, { decimals: 2, grouping: "indian" }), "12,34,567.89");
+assert.equal(formatResult(1234567.89, { decimals: 2, grouping: "none" }), "1234567.89");
+assert.equal(formatResult(-1234567.89, { decimals: 2, grouping: "international" }), "-1,234,567.89");
+assert.equal(formatResult(0, { decimals: 2 }), "0.00");
+assert.equal(formatResult(-0.001, { decimals: 2 }), "0.00");
+assert.equal(formatResult(1000, { decimals: "auto", grouping: "indian" }), "1,000");
+assert.equal(formatResult(100000, { decimals: "auto", grouping: "indian" }), "1,00,000");
+assert.equal(formatResult(1000000, { decimals: "auto", grouping: "indian" }), "10,00,000");
 
 const sum = await computeCell("=SUM(A1:B1)", grid);
 assert.equal(sum.error, null);

@@ -17,12 +17,37 @@
  <input id="formula" placeholder="=SUM(B2:B5)  or  =C2*D2">
  <button id="apply">Apply</button><button id="recalc">Recalculate table</button>
  <div id="status"></div>
+ <details>
+  <summary>Result format</summary>
+  <label>
+   Decimals:
+   <select id="decimals">
+    <option value="auto">Auto</option>
+    <option value="0">0</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+   </select>
+  </label>
+  <label>
+   Grouping:
+   <select id="grouping">
+    <option value="none">None</option>
+    <option value="international" selected>International (1,234,567)</option>
+    <option value="indian">Indian (12,34,567)</option>
+   </select>
+  </label>
+ </details>
  <p><small>Functions: SUM, AVERAGE, MIN, MAX, COUNT, ABS, ROUND. Operators: + - * / ^ %</small></p>
  <details>
   <summary>Help &amp; support</summary>
   <p>Place the cursor in a table cell, enter a formula beginning with <code>=</code>, then choose <b>Apply</b>. Choose <b>Recalculate table</b> after changing input values.</p>
   <p>The table's top-left cell is A1. Use a range such as <code>B2:B5</code> to refer to cells in the same table. This add-in supports the functions and operators listed above, not every spreadsheet formula.</p>
   <p>Formulas are evaluated locally. Cellwise does not include telemetry or send document contents to a service. See the project's testing checklist for troubleshooting.</p>
+  <p><a href="https://github.com/imakkushwaha555/CellWise/blob/main/site/install.html" target="_blank" rel="noopener">Installation guide</a></p>
  </details>
  <p><a href="https://github.com/imakkushwaha555/CellWise/issues" target="_blank" rel="noopener">Send feedback on GitHub</a></p>
  <footer><small>Not affiliated with or endorsed by Microsoft.</small></footer>

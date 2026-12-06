@@ -4,12 +4,21 @@ import { evaluate, addressOf } from "./formula";
 import {
   computeCell,
   formatResult,
+  type FormatOptions,
   toGrid,
 } from "./wordClient";
 
 const TAG = "fx:"; // content-control tag prefix that stores a cell's formula
 const $ = (id: string) => document.getElementById(id) as HTMLElement;
 const setStatus = (msg: string, err = false) => { $("status").textContent = msg; $("status").className = err ? "err" : ""; };
+
+function readFormat(): FormatOptions {
+  const decimalsEl = $("decimals") as HTMLSelectElement | null;
+  const groupingEl = $("grouping") as HTMLSelectElement | null;
+  const decimals = decimalsEl ? (decimalsEl.value === "auto" ? "auto" : Number(decimalsEl.value)) : "auto";
+  const grouping = groupingEl ? groupingEl.value as FormatOptions["grouping"] : "international";
+  return { decimals, grouping };
+}
 
 // Simple debounce: delay in ms after last event before firing
 let lastSelectionTimer: NodeJS.Timeout | null = null;
@@ -51,7 +60,7 @@ export async function applyFormula(ctx: Word.RequestContext) {
   if (result.error) {
     return setStatus(`Formula error: ${result.error}`, true);
   }
-  const text = formatResult(result.value);
+  const text = formatResult(result.value, readFormat());
 
   // Content-control insertion / update inside the cell.
   const ccs = cell.body.contentControls; ccs.load("items/tag");
@@ -107,7 +116,7 @@ export async function recalcTable(ctx: Word.RequestContext) {
   fx.forEach((c, i) => {
     try {
       const v = evaluate(c.tag.slice(TAG.length), grid);
-      c.insertText(String(Math.round(v * 1e10) / 1e10), "Replace");
+      c.insertText(formatResult(v, readFormat()), "Replace");
     } catch (e: any) {
       errors.push(`${addressOf(cells[i].rowIndex, cells[i].cellIndex)}: ${e.message}`);
       c.insertText("#ERR", "Replace");

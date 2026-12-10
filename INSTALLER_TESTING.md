@@ -2,7 +2,7 @@
 
 ## Status
 
-**Not tested in a clean Windows VM or in live Word.** This installer uses Microsoft's
+**Tested by the project owner in Microsoft 365 and Word 2021** using both the ZIP file and this installer. A clean Windows VM test has not been run. This installer uses Microsoft's
 documented network-share trusted-catalog workflow for development/testing. Microsoft states that
 network-share deployment is not supported for production add-ins. The installer does not create
 a network share, change firewall settings, install a certificate, or create a scheduled task.
@@ -37,6 +37,25 @@ localhost, placeholder hosts, and a conflicting `CELLWISE_BASE_URL` override.
    add it.
 4. Run `scripts\Verify-Cellwise.ps1` from PowerShell. Expected output begins `Cellwise registration: OK`.
 5. Apply and recalculate formulas using the checklist in [TESTING.md](TESTING.md).
+
+### Owner test record
+
+The project owner tested both installation routes in Microsoft 365 and Word 2021:
+
+- **ZIP in Word 2021:** extracted the package, shared its folder, added the UNC path under
+  **File > Options > Trust Center > Trust Center Settings > Trusted Add-in Catalogs**, enabled
+  **Show in Menu**, then reopened Word and chose **Home > Add-ins > More Add-ins > SHARED FOLDER >
+  Cellwise > Add**.
+- **Installer:** created and shared a folder, entered its `\\shared` UNC path in the installer
+  wizard, then found Cellwise under **Home > Add-ins > Advanced**.
+- **Behavior:** the add-in displayed the selected cell address; merged-cell handling followed the
+  expected rule; SUM, addition, subtraction, multiplication, division, parentheses, and percentage
+  formulas worked.
+- **Observed live run in this session:** Word displayed `B4 =sum(b2:b3) = 30`, and the document
+  cell contained `30`.
+
+These are owner tests on the available machines, not a clean-VM test, upgrade/uninstall test, or
+certification across every Word build.
 
 ### Silent install
 

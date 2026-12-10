@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title description">
+  <title id="title">Illustration of the Word Home tab with the Add-ins button</title>
+  <desc id="description">A simplified Word ribbon with the Home tab selected and the Add-ins button highlighted.</desc>
+  <rect width="960" height="360" rx="24" fill="#f7f4fa"/>
+  <text x="52" y="58" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700">Step 1: open the Add-ins menu</text>
+  <text x="52" y="92" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="17">Illustration only; not a captured Word screen.</text>
+  <rect x="52" y="120" width="856" height="196" rx="12" fill="#fff" stroke="#d7d0df" stroke-width="2"/>
+  <g font-family="Segoe UI, sans-serif" font-size="15" fill="#5a5165">
+    <text x="76" y="152">File</text>
+    <text x="126" y="152">Home</text>
+    <text x="190" y="152">Insert</text>
+    <text x="252" y="152">Draw</text>
+    <text x="310" y="152">Design</text>
+    <text x="378" y="152">Layout</text>
+    <text x="446" y="152">References</text>
+  </g>
+  <rect x="118" y="136" width="52" height="22" rx="4" fill="#a9e2d0" opacity=".55"/>
+  <line x1="52" y1="168" x2="908" y2="168" stroke="#d7d0df" stroke-width="2"/>
+  <rect x="76" y="196" width="150" height="86" rx="10" fill="#fff" stroke="#f4bd67" stroke-width="4"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+    <rect x="126" y="212" width="50" height="34" rx="6" fill="#2f2343"/>
+    <text x="151" y="236" fill="#a9e2d0" font-size="18" font-weight="700">+</text>
+    <text x="151" y="270" fill="#2f2343" font-size="15" font-weight="700">Add-ins</text>
+  </g>
+  <path d="M250 239h120" stroke="#8a6500" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="386" y="232" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">Choose Add-ins</text>
+  <text x="386" y="258" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="15">then More Add-ins or Advanced</text>
+</svg>

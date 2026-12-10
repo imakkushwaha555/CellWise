@@ -81,6 +81,7 @@ mkdirSync('dist', { recursive: true });
 mkdirSync('assets', { recursive: true });
 execSync('npx esbuild src/taskpane.ts --bundle --outfile=dist/taskpane.js', { stdio: 'inherit' });
 copyFileSync('taskpane.html', 'dist/taskpane.html');
+copyFileSync('sw.js', 'dist/sw.js');
 for (const size of [16, 32, 80]) {
   const icon = makeIcon(size);
   writeFileSync(join('assets', `icon-${size}.png`), icon);

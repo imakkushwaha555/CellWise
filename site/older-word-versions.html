@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cellwise Word compatibility | Word 2016 and older versions</title>
+  <meta name="description" content="Which Microsoft Word versions support Cellwise, including the Word 2016 build requirement, and how to calculate table cells with Word's built-in formula field on older versions.">
+  <link rel="canonical" href="{{BASE_URL}}/older-word-versions.html">
+  <meta property="og:title" content="Cellwise Word compatibility">
+  <meta property="og:description" content="Word version support for Cellwise, including Word 2016 build requirements, plus the built-in formula field for older versions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{BASE_URL}}/older-word-versions.html">
+  <meta property="og:image" content="{{BASE_URL}}/assets/social-preview.png">
+  <meta property="og:image:alt" content="Cellwise Word version support illustration">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cellwise Word compatibility">
+  <meta name="twitter:description" content="Word version support for Cellwise and the built-in formula field alternative.">
+  <meta name="twitter:image" content="{{BASE_URL}}/assets/social-preview.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cellwise","description":"An open-source Word add-in for local A1-style formulas in document tables.","applicationCategory":"BusinessApplication","softwareVersion":"1.0.0","license":"https://opensource.org/license/mit","url":"{{BASE_URL}}/older-word-versions.html","codeRepository":"{{REPOSITORY_URL}}"}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="./"><img src="assets/cellwise-logo.svg" alt="Cellwise grid mark">Cellwise</a><nav class="nav-links" aria-label="Main navigation"><a href="./">Home</a><a href="sum-a-column.html">Sum a column</a><a href="averages.html">Averages</a><a href="cell-references.html">Cell references</a><a href="excel-like-formulas.html">Formula guide</a><a href="install.html">Install</a><a href="older-word-versions.html">Older Word versions</a></nav></div></header>
+  <main class="wrap">
+    <p class="eyebrow">Compatibility guide</p>
+    <h1>Cellwise Word compatibility</h1>
+    <p class="lead">Cellwise needs the <strong>WordApi 1.3</strong> requirement set. That decides which Word versions can run the add-in, and which versions must use Word's own formula field instead.</p>
+
+    <h2>Which Word versions can run Cellwise?</h2>
+    <p>The table reflects Microsoft's API availability and this add-in's manifest validation, not a Cellwise test on every listed version. The project owner tested Microsoft 365 and Word 2021; other hosts and builds have not been individually verified.</p>
+    <div class="example"><table><thead><tr><th>Word version</th><th>WordApi 1.3</th><th>Can run Cellwise?</th></tr></thead><tbody>
+      <tr><td>Microsoft 365 (Word for Microsoft 365)</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word 2024</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word 2021</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word 2019</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word 2016 for Windows, version 1612 (build 7668.1000) or later</td><td>Microsoft's API table lists WordApi 1.3</td><td>Unverified for Cellwise; the manifest validator reports Word 2019 or later on Windows</td></tr>
+      <tr><td>Word 2016 for Windows, earlier builds</td><td>Below the listed WordApi 1.3 minimum</td><td>No</td></tr>
+      <tr><td>Word 2013 and earlier</td><td>Not listed as supporting WordApi 1.3</td><td>No</td></tr>
+      <tr><td>Word on the web</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Word for Mac 15.32 or later</td><td>Yes</td><td>Yes</td></tr>
+    </tbody></table></div>
+    <p>These limits come from Microsoft's <a href="https://learn.microsoft.com/en-us/javascript/api/requirement-sets/word/word-api-requirement-sets">Word JavaScript API requirement sets</a> and the repository's manifest validation. The API table lists Word 2016 version 1612 for WordApi 1.3, while the manifest validator reports Word 2019 or later on Windows. Because Cellwise has not been tested in Word 2016, this guide does not claim that Word 2016 is supported. If Word does not support WordApi 1.3, the add-in cannot load, and no installation method changes that.</p>
+
+    <h2>Check your Word version</h2>
+    <ol>
+      <li>Open Word.</li>
+      <li>Choose <strong>File &gt; Account</strong>.</li>
+      <li>Read the version under <strong>About Word</strong>. The build number is shown next to the version.</li>
+    </ol>
+    <p>On Windows, WordApi 1.3 requires build <code>1612 (7668.1000)</code> or later. This includes sufficiently updated Word 2016 installations. On Mac, the listed minimum is version <code>15.32</code>. A newer Word version must still allow add-ins under its policy settings.</p>
+
+    <h2>Older builds or add-in unavailable: use Word's built-in formula field</h2>
+    <p>Word 2016 builds earlier than 1612 are below the listed WordApi 1.3 minimum. Word 2016 build 1612 or later has API-table support for WordApi 1.3, but Cellwise itself has not been verified there and its manifest validator reports Word 2019 or later on Windows. Word 2013 and earlier are not listed as supporting WordApi 1.3. If Cellwise is unavailable in your version, Word's built-in formula field still calculates table cells; it is not part of Cellwise, and Cellwise does not replace it.</p>
+    <ol>
+      <li>Click the table cell where the result should appear.</li>
+      <li>On the <strong>Table Layout</strong> tab, choose <strong>Formula</strong>. If you cannot find it, use <strong>Insert &gt; Quick Parts &gt; Field</strong> and select <code>Formula</code>.</li>
+      <li>Enter a formula. Examples:
+        <ul>
+          <li><code>=SUM(ABOVE)</code> adds the numbers in the cells above.</li>
+          <li><code>=SUM(LEFT)</code> adds the numbers in the cells to the left.</li>
+          <li><code>=SUM(B2:B5)</code> uses spreadsheet-style cell references.</li>
+        </ul>
+      </li>
+      <li>Choose <strong>OK</strong>. The result appears in the cell.</li>
+      <li>After changing input values, select the result and press <strong>F9</strong> to update the field.</li>
+    </ol>
+    <p>Microsoft documents this feature in the <a href="https://learn.microsoft.com/en-us/office/vba/api/word.selection.insertformula">Word Selection.InsertFormula reference</a>.</p>
+
+    <h2>Differences from Cellwise</h2>
+    <ul>
+      <li>Word's field is built into Word and needs no add-in, no internet access, and no installation.</li>
+      <li>Cellwise adds a task pane, an explicit <strong>Recalculate table</strong> command, and its own small formula subset.</li>
+      <li>Neither option is a full spreadsheet engine, and neither promises Excel compatibility.</li>
+    </ul>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="install.html">Installation guide</a></li>
+      <li><a href="excel-like-formulas.html">Cellwise formula reference</a></li>
+      <li><a href="cell-references.html">A1 cell references</a></li>
+    </ul>
+    <p class="disclaimer">Not affiliated with or endorsed by Microsoft.</p>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p class="disclaimer">Not affiliated with or endorsed by Microsoft.</p><p><a href="./">Cellwise home</a></p></div></footer>
+</body>
+</html>

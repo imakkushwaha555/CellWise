@@ -149,3 +149,44 @@
 - **Next:** Confirm repository ownership and URLs, obtain human live Word/Windows VM validation,
   and resolve the MSI/production-installation blockers. Wait for the exact `approve release`
   instruction before any push, tag publication, Pages deployment, or GitHub release.
+
+## Phase H: Owner-verified installation and documentation
+
+- **Owner test evidence (2026-11-29):** The project owner installed and used Cellwise in
+  **Microsoft 365 and Word 2021** using both routes:
+  - **ZIP route (Word 2021):** extracted the ZIP, shared the folder, added the UNC path under
+    **File > Options > Trust Center > Trust Center Settings > Trusted Add-in Catalogs**, enabled
+    **Show in Menu**, then used **Home > Add-ins > More Add-ins > SHARED FOLDER > Cellwise > Add**.
+  - **EXE route:** created and shared a folder, pasted the UNC path into the installer wizard, and
+    found Cellwise directly under **Home > Add-ins > Advanced**.
+  - **Behavior confirmed:** cell address detection, merged-cell handling, and SUM, addition,
+    subtraction, multiplication, division, parentheses, and percentage formulas.
+- **Status corrections:** Replaced "live Word behavior has not yet been verified" claims in
+  `README.md`, `site/index.html`, `site/sum-a-column.html`, `site/averages.html`,
+  `site/excel-like-formulas.html`, `SUPPORT.md`, `INSTALLER_TESTING.md`, and
+  `RELEASE_CHECKLIST.md` with the owner-confirmed evidence. The Windows installer is still
+  described as a testing prototype, and a clean Windows VM test is still outstanding.
+- **New documentation:** Added `site/install.html` (step-by-step install with three original SVG
+  step diagrams labelled as illustrations and a link to the Microsoft Learn sideloading video)
+  and `site/older-word-versions.html` (WordApi 1.3 support matrix and Word's built-in formula
+  field for Word 2016 builds before 1612 and earlier versions). Added
+  `assets/install-step-1-addins.svg`, `assets/install-step-2-shared-folder.svg`, and
+  `assets/install-step-3-taskpane.svg`.
+- **Compatibility finding:** Cellwise requires WordApi 1.3. Microsoft's current requirement-set
+  table lists Word 2016 for Windows beginning with version 1612 (build 7668.1000); however,
+  `npm run validate` reports Word 2019 or later on Windows. Cellwise has not been tested in
+  Word 2016, so its compatibility is documented as unverified rather than supported. Word 2016
+  builds below 1612 and Word 2013 and earlier are below/not listed for this requirement set.
+- **Verified locally:** `npm test`, `npm run typecheck`, `npm run validate`, and
+  `npm run pages:build` with the real repository URLs passed. The generated `_site` contains seven
+  pages, the three new SVG diagrams, and a seven-entry sitemap.
+- **Not verified:** Clean Windows VM install/uninstall, upgrade/repair, and Word versions other
+  than Microsoft 365 and Word 2021.
+
+## Live Word observation (2026-11-29)
+
+- With the user's participation, inspected the live Word desktop session using Computer Use.
+- Observed Cellwise detect cell `B4`; the task pane showed `B4 =sum(b2:b3) = 30`, and the selected
+  document cell contained `30` after the user applied the formula.
+- This confirms a live formula application in that session. It does not replace a clean Windows VM
+  test or verify every Word build. The current example document was left open and unsaved.

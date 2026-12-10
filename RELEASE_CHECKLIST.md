@@ -1,10 +1,11 @@
 # Cellwise v1.0.0 release checklist
 
-**Status: NOT READY — local preparation only.** No remote, public repository, tag, GitHub release,
-or Pages deployment exists. The user must give the exact `approve release` instruction before
-publishing or deploying anything.
+**Current status (2026-11-29):** Release v1.0.0 was published on 2026-11-27; the repository and
+GitHub Pages site exist. The checklist below is a historical pre-release record, not the current
+publication status. This documentation update remains local and has not been pushed or deployed.
+Do not publish this update or deploy Pages without explicit user approval.
 
-## Automated — locally run
+## Historical pre-release checks — locally run
 
 - [x] `npm run test` — formula, Word mock, dependency-license, version, and Pages metadata tests
   passed.
@@ -31,29 +32,33 @@ publishing or deploying anything.
 These are local results, not GitHub Actions evidence. CI, release packaging on a hosted runner,
 artifact attestations, and a live Pages URL have not been tested.
 
-## Agent-verified — local inspection
+## Historical agent checks — local inspection
 
-- [x] The site has five static content pages, per-page SEO metadata, JSON-LD, a sitemap, robots
+- [x] The site has seven static content pages, per-page SEO metadata, JSON-LD, a sitemap, robots
   rules, mobile styles, and the required non-affiliation disclaimer.
 - [x] A 15.68-second local documentation walkthrough covered the landing page, a sum tutorial,
   A1-addressing examples, and the formula comparison. It does not show Word or claim a live
   calculation.
 - [x] The README and site accurately acknowledge Word's built-in spreadsheet-style formula
   references and distinguish Cellwise's task-pane workflow.
+- [x] The project owner tested both the ZIP shared-folder catalog route and the Windows installer
+  route in Microsoft 365 and Word 2021. A live Word session also displayed the applied result
+  `B4 =sum(b2:b3) = 30`.
 - [x] The package/installer smoke test used synthetic hosting URLs; its generated artifacts were
   removed. No real-host EXE or install ZIP is available.
 - [x] No Git remote, release tag, or public deployment is configured.
 - [x] Rewrote unpublished local history with the user's approval. Gitleaks scanned every ref
   separately; the combined path scan covered all 43 unique reachable commits. Both scans were clean.
 
-## Needs human — blocking
+## Follow-up still pending
 
 - [ ] Confirm the GitHub repository owner and URL. Replace `OWNER` and author placeholders in
   metadata, README badges, and manifest support links. The repository and owner-specific URLs are
   not confirmed.
-- [ ] Test in live Word and a clean Windows VM: sideload, formula entry/recalculation, install,
+- [ ] Test in a clean Windows VM: sideload, formula entry/recalculation, install,
   upgrade, repair, uninstall, registry cleanup, and absence of residual files, certificates, or
-  scheduled tasks. These tests have not been run.
+  scheduled tasks. Owner testing in Microsoft 365 and Word 2021 is recorded, but a clean-VM test
+  has not been run.
 - [ ] Decide whether to proceed without an MSI. MSI is deferred; no MSI artifact exists. The NSIS
   installer is a testing prototype using Microsoft's testing-only UNC trusted-catalog route, not a
   production no-admin installer.
@@ -67,6 +72,7 @@ artifact attestations, and a live Pages URL have not been tested.
 ## Release evidence still unavailable
 
 - No MSI; no production-ready personal installer route has been verified.
-- No live Word or Windows VM test evidence.
+- Live Word installation/formula evidence is available for Microsoft 365 and Word 2021. No clean
+  Windows VM install/uninstall evidence or cross-version certification is available.
 - No GitHub Actions run, hosted artifact, published checksum/SBOM, or attestation.
 - No confirmed Git remote, tag, Pages URL, or GitHub release.

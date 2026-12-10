@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Cellwise in Microsoft Word | Installation guide</title>
+  <meta name="description" content="Step-by-step installation guide for Cellwise, an open-source Word add-in for A1-style formulas in document tables. Includes Word 2021, Microsoft 365, Word on the web, and older Word versions.">
+  <link rel="canonical" href="{{BASE_URL}}/install.html">
+  <meta property="og:title" content="Install Cellwise in Microsoft Word | Installation guide">
+  <meta property="og:description" content="Install Cellwise for A1-style formulas in Word tables. Step-by-step guide with diagrams and a Microsoft tutorial video.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{BASE_URL}}/install.html">
+  <meta property="og:image" content="{{BASE_URL}}/assets/social-preview.png">
+  <meta property="og:image:alt" content="Cellwise installation guide illustration">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Install Cellwise in Microsoft Word | Installation guide">
+  <meta name="twitter:description" content="Install Cellwise for A1-style formulas in Word tables.">
+  <meta name="twitter:image" content="{{BASE_URL}}/assets/social-preview.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cellwise","description":"An open-source Word add-in for local A1-style formulas in document tables.","applicationCategory":"BusinessApplication","softwareVersion":"1.0.0","license":"https://opensource.org/license/mit","url":"{{BASE_URL}}/install.html","codeRepository":"{{REPOSITORY_URL}}"}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="./"><img src="assets/cellwise-logo.svg" alt="Cellwise grid mark">Cellwise</a><nav class="nav-links" aria-label="Main navigation"><a href="./">Home</a><a href="sum-a-column.html">Sum a column</a><a href="averages.html">Averages</a><a href="cell-references.html">Cell references</a><a href="excel-like-formulas.html">Formula guide</a><a href="install.html">Install</a><a href="older-word-versions.html">Older Word versions</a></nav></div></header>
+  <main class="wrap">
+    <p class="eyebrow">Installation guide</p>
+    <h1>Install Cellwise in Microsoft Word</h1>
+    <p class="lead">Cellwise is an open-source Word add-in for A1-style formulas in document tables. The Windows shared-folder steps below were tested by the project owner in Word 2021 and Microsoft 365. Other Word builds and installation routes may differ.</p>
+    <p class="notice"><strong>Testing route only:</strong> the ZIP and Windows installer procedures below use Microsoft's network-share trusted-catalog workflow. Microsoft says this method is for testing and does not support it for production add-ins. The project owner tested these steps in Microsoft 365 and Word 2021; test first with a copy of your document.</p>
+
+    <h2>Before you start</h2>
+    <ul>
+      <li>You need Microsoft Word on Windows, Mac, or Word on the web.</li>
+      <li>Cellwise requires <strong>WordApi 1.3</strong>. Microsoft's API reference lists Word 2016 version 1612 (build 7668.1000) as supporting that API set, but manifest validation reports Word 2019 or later on Windows. Cellwise has not been tested in Word 2016, so treat it as unverified there; see the <a href="older-word-versions.html">Word version compatibility guide</a>.</li>
+      <li>Internet access is needed to load the add-in files and Office.js from Microsoft.</li>
+      <li>Cellwise does not send document contents to Cellwise. See <a href="{{REPOSITORY_URL}}/blob/main/SUPPORT.md">privacy</a>.</li>
+    </ul>
+
+    <h2>Option A: install the ZIP in Windows Word through a shared-folder catalog</h2>
+    <ol>
+      <li>Download <code>Cellwise-1.0.0.zip</code> from the <a href="{{REPOSITORY_URL}}/releases">GitHub release</a>.</li>
+      <li>Extract it to a folder you own, for example <code>C:\Users\YourName\CellwiseCatalog</code>, and share that folder. Note its UNC path, for example <code>\\ComputerName\CellwiseCatalog</code>.</li>
+      <li>In Word, choose <strong>File &gt; Options &gt; Trust Center &gt; Trust Center Settings &gt; Trusted Add-in Catalogs</strong>.</li>
+      <li>Enter the UNC path in <strong>Catalog URL</strong>, choose <strong>Add catalog</strong>, then check <strong>Show in Menu</strong> for the catalog. Confirm the dialogs.</li>
+      <li>Close and reopen Word so the catalog change takes effect.</li>
+      <li>Choose <strong>Home &gt; Add-ins &gt; More Add-ins</strong>, open <strong>SHARED FOLDER</strong>, select <strong>Cellwise</strong>, and choose <strong>Add</strong>. If your Word build shows <strong>Advanced</strong> instead, use that to open the Office Add-ins dialog.</li>
+      <li>The Cellwise task pane should appear on the right side of Word.</li>
+    </ol>
+    <figure>
+      <img src="assets/install-step-1-addins.svg" alt="Illustration of the Word Home tab with the Add-ins button highlighted">
+      <figcaption>Illustration only. It explains the menu path and is not a captured Word screen.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/install-step-2-shared-folder.svg" alt="Illustration of the Office Add-ins dialog with the SHARED FOLDER tab and Cellwise add-in">
+      <figcaption>Illustration only. It explains the shared-folder catalog dialog and is not a captured Word screen.</figcaption>
+    </figure>
+    <p>To install without the Windows shared-folder route, some Word builds and organizations offer <strong>Upload My Add-in</strong>. That alternate route was not tested for this release. Follow <a href="https://learn.microsoft.com/en-us/office/dev/add-ins/testing/sideload-office-add-ins-for-testing">Microsoft's current sideloading instructions</a> and your organization's policy.</p>
+
+    <h2>Option B: install with the Windows installer prototype</h2>
+    <p class="notice"><strong>Testing prototype:</strong> the Windows installer is a testing prototype, not a production deployment route. It uses Microsoft's documented network-share trusted-catalog workflow, which Microsoft documents for testing only and does not support for production.</p>
+    <ol>
+      <li>Download <code>Cellwise-Setup-1.0.0.exe</code> from the <a href="{{REPOSITORY_URL}}/releases">GitHub release</a>.</li>
+      <li>Create a folder on your Windows computer and share it using Windows folder sharing. Confirm your user has read/write access and note its UNC path (for example <code>\\ComputerName\CellwiseCatalog</code>). The installer does not create the share.</li>
+      <li>Run <code>Cellwise-Setup-1.0.0.exe</code> as the current user. Do not elevate it.</li>
+      <li>On the catalog page, enter the UNC path of your shared folder.</li>
+      <li>Close and reopen Word.</li>
+      <li>Open <strong>Home &gt; Add-ins &gt; Advanced</strong>. In the Office Add-ins dialog, select <strong>SHARED FOLDER</strong>, select Cellwise, and choose <strong>Add</strong>.</li>
+      <li>The Cellwise task pane should appear on the right side of Word.</li>
+    </ol>
+    <figure>
+      <img src="assets/install-step-3-taskpane.svg" alt="Illustration of a Word table with the Cellwise task pane showing cell B4 and the formula SUM of B2 through B3">
+      <figcaption>Illustration only. It explains the task pane workflow and is not a captured Word screen.</figcaption>
+    </figure>
+
+    <h2>Using Cellwise</h2>
+    <ol>
+      <li>Place your cursor inside any cell of a Word table.</li>
+      <li>The task pane shows the active cell address, for example <code>A1</code>.</li>
+      <li>Enter a formula beginning with <code>=</code>, for example <code>=SUM(B2:B5)</code> or <code>=A1+B1</code>.</li>
+      <li>Choose <strong>Apply</strong>.</li>
+      <li>Choose <strong>Recalculate table</strong> after changing input values.</li>
+    </ol>
+    <p>In the live Word check during this documentation update, the task pane showed <code>B4 =sum(b2:b3) = 30</code>, and the result cell displayed <code>30</code>.</p>
+
+    <h2>Tutorial video</h2>
+    <p>Microsoft Learn's <a href="https://learn.microsoft.com/en-us/office/dev/add-ins/testing/create-a-network-shared-folder-catalog-for-task-pane-and-content-add-ins">shared-folder catalog instructions</a> include this walkthrough video:</p>
+    <p><a href="https://www.youtube.com/watch?v=XXsAw2UUiQo">Sideloading Office Add-ins into Office Desktop or Office Online (YouTube)</a></p>
+    <p class="notice">The video explains the general Office add-in sideloading workflow, not Cellwise specifically. Cellwise is not affiliated with or endorsed by Microsoft.</p>
+
+    <h2>Remove Cellwise</h2>
+    <ol>
+      <li>Open Word.</li>
+      <li>Choose <strong>Insert &gt; My Add-ins &gt; My Add-ins</strong>.</li>
+      <li>Select Cellwise and choose <strong>Remove</strong>.</li>
+      <li>Close and reopen Word.</li>
+    </ol>
+    <p>If you used the Windows installer, uninstall it from <strong>Apps &amp; features</strong> or run the installed <code>Uninstall.exe</code>.</p>
+
+    <h2>Support</h2>
+    <p>Open an issue: <a href="{{REPOSITORY_URL}}/issues">https://github.com/imakkushwaha555/CellWise/issues</a></p>
+    <p>Include your Word version, operating system, and a description of the problem. Never attach documents or personal data.</p>
+    <p class="disclaimer">Not affiliated with or endorsed by Microsoft.</p>
+  </main>
+  <footer class="site-footer"><div class="wrap"><p class="disclaimer">Not affiliated with or endorsed by Microsoft.</p><p><a href="./">Cellwise home</a></p></div></footer>
+</body>
+</html>

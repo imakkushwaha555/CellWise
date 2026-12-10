@@ -5,4 +5,6 @@
   <url><loc>{{BASE_URL}}/averages.html</loc></url>
   <url><loc>{{BASE_URL}}/cell-references.html</loc></url>
   <url><loc>{{BASE_URL}}/excel-like-formulas.html</loc></url>
+  <url><loc>{{BASE_URL}}/install.html</loc></url>
+  <url><loc>{{BASE_URL}}/older-word-versions.html</loc></url>
 </urlset>

@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header"><div class="wrap nav"><a class="brand" href="./"><img src="assets/cellwise-logo.svg" alt="Cellwise grid mark">Cellwise</a><nav class="nav-links" aria-label="Main navigation"><a href="./">Home</a><a href="sum-a-column.html">Sum a column</a><a href="averages.html">Averages</a><a href="cell-references.html">Cell references</a></nav></div></header>
+  <header class="site-header"><div class="wrap nav"><a class="brand" href="./"><img src="assets/cellwise-logo.svg" alt="Cellwise grid mark">Cellwise</a><nav class="nav-links" aria-label="Main navigation"><a href="./">Home</a><a href="sum-a-column.html">Sum a column</a><a href="averages.html">Averages</a><a href="cell-references.html">Cell references</a><a href="install.html">Install</a><a href="older-word-versions.html">Older Word versions</a></nav></div></header>
   <main class="wrap">
     <p class="eyebrow">Formula reference</p>
     <h1>Excel-like formulas in Word tables</h1>
@@ -40,7 +40,7 @@
     <p>Cellwise supports addition (<code>+</code>), subtraction (<code>-</code>), multiplication (<code>*</code>), division (<code>/</code>), exponentiation (<code>^</code>), percentage (<code>%</code>), and parentheses.</p>
     <h2>How it differs from Word's built-in table formulas</h2>
     <p>Word's built-in formula field already accepts spreadsheet-style table-cell references (for example, <code>=SUM(A4:C4)</code>) and can insert positional expressions such as <code>=SUM(ABOVE)</code> or <code>=SUM(LEFT)</code> when a formula is omitted. Cellwise is a separate task-pane workflow that stores its formula text with the result and offers an explicit table-recalculation command. Its function set and behavior are limited and different; it does not add a capability that Word's built-in field lacks, replace those fields, or promise Excel compatibility. See Microsoft's <a href="https://learn.microsoft.com/en-us/office/vba/api/word.selection.insertformula">Word Selection.InsertFormula reference</a>.</p>
-    <p>Cellwise's formula engine and Word integration have automated tests, but real-host behavior has not yet been verified. See the repository's <a href="{{REPOSITORY_URL}}/blob/main/TESTING.md">test checklist</a>.</p>
+    <p>Cellwise's formula engine and Word integration have automated tests, and the project owner tested the add-in in Microsoft 365 and Word 2021. See the repository's <a href="{{REPOSITORY_URL}}/blob/main/TESTING.md">test checklist</a>.</p>
   </main>
   <footer class="site-footer"><div class="wrap"><p class="disclaimer">Not affiliated with or endorsed by Microsoft.</p><p><a href="./">Cellwise home</a></p></div></footer>
 </body>

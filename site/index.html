@@ -25,7 +25,7 @@
   <header class="site-header"><div class="wrap nav">
     <a class="brand" href="./"><img src="assets/cellwise-logo.svg" alt="Cellwise grid mark">Cellwise</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#features">Features</a><a href="#formulas">Formula guide</a><a href="#install">Install</a><a href="{{REPOSITORY_URL}}">Source code</a>
+      <a href="#features">Features</a><a href="#formulas">Formula guide</a><a href="install.html">Install</a><a href="{{REPOSITORY_URL}}">Source code</a>
     </nav>
   </div></header>
   <main class="wrap">
@@ -34,7 +34,7 @@
       <h1>Calculate table cells without helper rows or columns.</h1>
       <p class="lead">Cellwise adds direct A1-style cell references and a small set of formulas to tables in Microsoft Word. Formula evaluation stays in the add-in.</p>
       <div class="actions"><a class="button" href="sum-a-column.html">Learn to sum a column</a><a class="button secondary" href="{{REPOSITORY_URL}}">View the source</a></div>
-      <p class="notice"><strong>Testing status:</strong> live Word and clean Windows VM behavior have not been verified. The current installer uses a Microsoft-documented testing-only network-share catalog route; it is not a production installer.</p>
+      <p class="notice"><strong>Testing status:</strong> the installation steps were tested by the project owner in Microsoft 365 and Word 2021 using both the ZIP file and the Windows installer prototype. The current installer uses a Microsoft-documented testing-only network-share catalog route; it is not a production installer.</p>
     </section>
     <figure>
       <img src="assets/formula-example.svg" alt="Illustrative table with a total of 30 produced by =SUM(B2:B3); not a captured Word screen.">
@@ -61,7 +61,8 @@
     </section>
     <section id="install">
       <h2>Install for testing</h2>
-      <p>For local development, build and sideload the development manifest using the instructions in the repository. The Windows EXE is an unsigned testing prototype and requires an existing writable UNC share plus a hosted HTTPS add-in page. No MSI or production self-service installer is available.</p>
+      <p>The project-owner-tested Windows route uses the ZIP with a shared-folder catalog. Microsoft documents this catalog method for testing only, not production. The Windows EXE is also a testing prototype and requires an existing writable UNC share plus a hosted HTTPS add-in page. No MSI or production self-service installer is available.</p>
+      <p>Cellwise requires WordApi 1.3. Microsoft's API reference lists Word 2016 version 1612 (build 7668.1000) as supporting that API set, but the manifest validator reports Word 2019 or later on Windows and Cellwise has not been tested in Word 2016; treat Word 2016 compatibility as unverified. See the <a href="install.html">installation guide</a> and <a href="older-word-versions.html">Word version compatibility guide</a>.</p>
       <p>Organizations can evaluate Microsoft 365 centralized deployment with an administrator. This is not a personal, no-admin install path.</p>
     </section>
     <section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title description">
+  <title id="title">Illustration of the Office Add-ins dialog with the SHARED FOLDER tab selected</title>
+  <desc id="description">A simplified Office Add-ins dialog showing the SHARED FOLDER tab, Cellwise in the catalog, and the Add button.</desc>
+  <rect width="960" height="360" rx="24" fill="#f7f4fa"/>
+  <text x="52" y="58" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700">Step 2: choose the SHARED FOLDER catalog</text>
+  <text x="52" y="92" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="17">Illustration only; not a captured Word screen.</text>
+  <rect x="52" y="120" width="856" height="196" rx="12" fill="#fff" stroke="#d7d0df" stroke-width="2"/>
+  <text x="76" y="152" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Office Add-ins</text>
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#5a5165">
+    <text x="76" y="186">STORE</text>
+    <text x="150" y="186">SHARED FOLDER</text>
+    <text x="300" y="186">MY ADD-INS</text>
+  </g>
+  <rect x="146" y="170" width="132" height="22" rx="4" fill="#a9e2d0" opacity=".55"/>
+  <line x1="52" y1="200" x2="908" y2="200" stroke="#d7d0df" stroke-width="2"/>
+  <rect x="76" y="222" width="520" height="52" rx="8" fill="#fff" stroke="#f4bd67" stroke-width="4"/>
+  <text x="96" y="254" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Cellwise</text>
+  <rect x="760" y="232" width="120" height="38" rx="8" fill="#2f2343"/>
+  <text x="820" y="256" fill="#fff" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Add</text>
+</svg>

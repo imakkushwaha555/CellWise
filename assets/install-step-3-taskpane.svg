@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title description">
+  <title id="title">Illustration of a Word table with the Cellwise task pane</title>
+  <desc id="description">A simplified Word document with a table and the Cellwise task pane showing cell B4 and the formula SUM of B2 through B3.</desc>
+  <rect width="960" height="360" rx="24" fill="#f7f4fa"/>
+  <text x="52" y="58" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="26" font-weight="700">Step 3: enter a formula in the task pane</text>
+  <text x="52" y="92" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="17">Illustration only; not a captured Word screen.</text>
+  <rect x="52" y="120" width="560" height="196" rx="12" fill="#fff" stroke="#d7d0df" stroke-width="2"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+    <rect x="84" y="150" width="330" height="140" rx="8" fill="#fff" stroke="#d7d0df" stroke-width="2"/>
+    <path d="M194 150v140M304 150v140M84 185h330M84 220h330M84 255h330" stroke="#d7d0df" stroke-width="2"/>
+    <text x="139" y="174" font-size="14" fill="#766d81">Item</text>
+    <text x="249" y="174" font-size="14" fill="#766d81">Amount</text>
+    <text x="359" y="174" font-size="14" fill="#766d81">Note</text>
+    <text x="139" y="209" font-size="15" fill="#2f2343">Item 1</text>
+    <text x="249" y="209" font-size="15" fill="#2f2343">12</text>
+    <text x="139" y="244" font-size="15" fill="#2f2343">Item 2</text>
+    <text x="249" y="244" font-size="15" fill="#2f2343">18</text>
+    <text x="139" y="279" font-size="15" fill="#2f2343">Total</text>
+    <rect x="195" y="256" width="108" height="33" fill="#f4bd67" opacity=".28"/>
+    <text x="249" y="279" font-size="15" font-weight="700" fill="#2f2343">30</text>
+  </g>
+  <rect x="640" y="120" width="268" height="196" rx="12" fill="#fff" stroke="#d7d0df" stroke-width="2"/>
+  <text x="664" y="152" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="17" font-weight="700">Cellwise</text>
+  <text x="664" y="180" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="14">Cell: B4</text>
+  <rect x="664" y="192" width="220" height="34" rx="6" fill="#f7f4fa" stroke="#d7d0df" stroke-width="2"/>
+  <text x="676" y="215" fill="#2f2343" font-family="Consolas, monospace" font-size="15">=SUM(B2:B3)</text>
+  <rect x="664" y="238" width="86" height="30" rx="6" fill="#2f2343"/>
+  <text x="707" y="258" fill="#fff" font-family="Segoe UI, sans-serif" font-size="13" text-anchor="middle">Apply</text>
+  <rect x="760" y="238" width="124" height="30" rx="6" fill="#a9e2d0"/>
+  <text x="822" y="258" fill="#2f2343" font-family="Segoe UI, sans-serif" font-size="12" text-anchor="middle">Recalculate table</text>
+  <text x="664" y="296" fill="#5a5165" font-family="Segoe UI, sans-serif" font-size="13">Result written to B4</text>
+</svg>

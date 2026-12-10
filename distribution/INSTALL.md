@@ -19,16 +19,21 @@ Cellwise is an open-source Word add-in for A1-style formulas in document tables.
 
 ## Install on Windows (Word desktop)
 
-1. Extract `Cellwise-1.0.0.zip` to a folder you own, for example `C:\Users\YourName\Cellwise`.
-2. Open Word.
-3. Choose **Insert > My Add-ins > Upload My Add-in**.
-4. Choose **Browse**, then select `manifest.xml` from the extracted folder.
-5. Choose **Add** or **Trust**.
-6. The Cellwise task pane should appear on the right side of Word.
+The project-owner-tested ZIP route uses Microsoft's shared-folder catalog, which is for testing only and is not supported for production:
 
-If **Insert > My Add-ins** is not available, try **Home > Add-ins > Advanced > Upload My Add-in**. Availability depends on your Word build and organization policy.
+1. Extract the ZIP to a folder you own, for example `C:\Users\YourName\CellwiseCatalog`, and share that folder. Note its UNC path, such as `\\ComputerName\CellwiseCatalog`.
+2. In Word, choose **File > Options > Trust Center > Trust Center Settings > Trusted Add-in Catalogs**.
+3. Enter the UNC path in **Catalog URL**, choose **Add catalog**, check **Show in Menu**, and confirm the dialogs.
+4. Close and reopen Word.
+5. Choose **Home > Add-ins > More Add-ins > SHARED FOLDER**, select **Cellwise**, and choose **Add**. Some builds show **Advanced** to open the Office Add-ins dialog.
+
+The project owner tested this flow in Word 2021. The Windows installer prototype can register a shared-folder catalog for you; see [installer testing](../INSTALLER_TESTING.md).
+
+Cellwise requires WordApi 1.3. Microsoft's API reference lists Word 2016 version 1612 (build 7668.1000) as supporting that API set, but the manifest validator reports Word 2019 or later on Windows and Cellwise has not been tested in Word 2016; treat Word 2016 compatibility as unverified. See the [installation guide](../site/install.html) and [Word version compatibility guide](../site/older-word-versions.html).
 
 ## Install on macOS (Word desktop)
+
+The steps below are an alternate manifest-upload route and have not been tested by the project owner:
 
 1. Extract `Cellwise-1.0.0.zip` to a folder you own.
 2. Open Word.
@@ -39,6 +44,8 @@ If **Insert > My Add-ins** is not available, try **Home > Add-ins > Advanced > U
 7. The Cellwise task pane should appear on the right side of Word.
 
 ## Install on Word on the web
+
+The steps below are an alternate manifest-upload route and have not been tested by the project owner:
 
 1. Extract `Cellwise-1.0.0.zip` to a folder you own.
 2. Open Word on the web at office.com.

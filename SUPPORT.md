@@ -2,19 +2,15 @@
 
 ## Supported scope
 
-Cellwise is an open-source Word add-in for A1-style formulas in document tables. It runs in Word desktop and Word on the web. Live Word validation across all Word versions is still pending.
+Cellwise is an open-source Word add-in for A1-style formulas in document tables. Its manifest requires WordApi 1.3. Microsoft's API reference lists Word 2016 version 1612 (build 7668.1000) as supporting this requirement set, but the manifest validator reports Word 2019 or later on Windows and Cellwise has not been tested in Word 2016; treat Word 2016 compatibility as unverified. The project owner tested installation and formulas in Microsoft 365 and Word 2021 using both the ZIP and Windows installer routes. The network-share catalog method is for testing only, not production. See the [installation guide](https://imakkushwaha555.github.io/CellWise/install.html) and [Word version compatibility guide](https://imakkushwaha555.github.io/CellWise/older-word-versions.html).
 
 ## Installation
 
-1. Download `Cellwise-1.0.0.zip` from the GitHub release.
-2. Extract it to a folder you own.
-3. Open Word.
-4. Choose **Insert > My Add-ins > Upload My Add-in**.
-5. Select `manifest.xml` from the extracted folder.
-6. Choose **Add** or **Trust**.
-7. The Cellwise task pane should appear on the right side of Word.
+The project-owner-tested Windows installation path is described in the [step-by-step installation guide](https://imakkushwaha555.github.io/CellWise/install.html). It uses Microsoft's shared-folder trusted catalog, which is intended for testing and is not supported for production.
 
-If **Insert > My Add-ins** is not available, try **Home > Add-ins > Advanced > Upload My Add-in**. Availability varies by Word build and organization policy.
+For compatibility details and the built-in formula alternative on older Word builds, see the [Word version compatibility guide](https://imakkushwaha555.github.io/CellWise/older-word-versions.html). For the ZIP route, extract the package to a folder, share that folder, register its UNC path under **File > Options > Trust Center > Trust Center Settings > Trusted Add-in Catalogs**, enable **Show in Menu**, then reopen Word and add Cellwise from **Home > Add-ins > More Add-ins > SHARED FOLDER**. In some Word builds the dialog is opened through **Advanced** instead.
+
+The project owner tested the ZIP and installer routes in Word 2021 and Microsoft 365. The Windows installer prototype accepts an existing UNC share and registers it for the current user; it does not create the share.
 
 ## Using Cellwise
 

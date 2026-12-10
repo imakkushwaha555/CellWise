@@ -10,7 +10,7 @@ const stagingDir = join(releaseDir, "staging");
 const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const version = packageJson.version;
 const configuredBaseUrl = process.env.CELLWISE_BASE_URL?.replace(/\/+$/, "");
-const repositoryUrl = process.env.CELLWISE_REPOSITORY_URL?.replace(/\/+$/, "");
+const repositoryUrl = process.env.CELLWISE_REPOSITORY_URL?.replace(/\/+$/, "").replace(/\.git$/i, "");
 
 if (process.platform !== "win32") {
   throw new Error("Windows installer packaging must run on Windows.");

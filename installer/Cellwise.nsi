@@ -43,6 +43,8 @@ Name "${PRODUCT_NAME} ${PRODUCT_VERSION}"
 OutFile "${OUTPUT_FILE}"
 Icon "..\assets\cellwise.ico"
 UninstallIcon "..\assets\cellwise.ico"
+!define MUI_ICON "..\assets\cellwise.ico"
+!define MUI_UNICON "..\assets\cellwise.ico"
 VIProductVersion "${PRODUCT_VERSION_NUMERIC}"
 VIAddVersionKey "ProductName" "${PRODUCT_NAME}"
 VIAddVersionKey "FileVersion" "${PRODUCT_VERSION}"
@@ -85,10 +87,12 @@ FunctionEnd
 Function CatalogPageCreate
   nsDialogs::Create 1018
   Pop $0
-  ${NSD_CreateLabel} 0 0 100% 36u "1. Share a folder in Windows File Explorer.\r\n2. Enter the UNC path below, for example \\SERVER-PC\CellwiseCatalog.\r\nDo not enter C:\Users\... or a mapped drive."
+  ${NSD_CreateLabel} 0 0 100% 36u "1. Share a folder you own in Windows File Explorer.\r\n2. Enter the UNC path below, for example \\YOUR-PC-NAME\YourFolderName.\r\nDo not enter C:\Users\... or a mapped drive."
   Pop $0
   ${NSD_CreateText} 0 40u 100% 18u ""
   Pop $CatalogInput
+  System::Call 'gdi32::CreateFont(i -12,i 0,i 0,i 0,i 400,i 0,i 0,i 0,i 1,i 7,i 0,i 0,i 0,t "Segoe UI") i.r1'
+  System::Call 'user32::SendMessage(p $CatalogInput,i 0x30,p r1,i 1)'
   ${NSD_CreateLabel} 0 62u 100% 42u "The share must allow Read/Write. Its full network path appears after Folder Properties > Sharing > Share."
   Pop $0
   nsDialogs::Show
@@ -99,7 +103,7 @@ Function CatalogPageLeave
   Call ValidateCatalogUrl
   Pop $0
   StrCmp $0 "1" catalog_valid
-  MessageBox MB_ICONSTOP|MB_OK "Enter a writable UNC share such as \\server\share. Local paths are not supported."
+  MessageBox MB_ICONSTOP|MB_OK "Enter a writable UNC share that you created, for example \YOUR-PC-NAME\YourFolderName.$\r$\n$\r$\nLocal paths such as C:\Users\... are not supported. Use the full network path shown by Windows Folder Properties > Sharing."
   Abort
   catalog_valid:
 FunctionEnd
@@ -176,6 +180,7 @@ Section "Install"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "HelpLink" "https://github.com/imakkushwaha555/CellWise/blob/main/SUPPORT.md"
   CreateDirectory "$SMPROGRAMS\Cellwise"
   CreateShortCut "$SMPROGRAMS\Cellwise\Support.lnk" "https://github.com/imakkushwaha555/CellWise/blob/main/SUPPORT.md"
+  CreateShortCut "$SMPROGRAMS\Cellwise\Remove Cellwise.lnk" "powershell.exe" '-NoProfile -File "$INSTDIR\Remove-Cellwise.ps1"'
   CreateShortCut "$SMPROGRAMS\Cellwise\Uninstall Cellwise.lnk" "$INSTDIR\Uninstall.exe"
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
   Goto install_done
@@ -221,6 +226,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Remove-Cellwise.ps1"
   Delete "$INSTDIR\Uninstall.exe"
   Delete "$SMPROGRAMS\Cellwise\Support.lnk"
+  Delete "$SMPROGRAMS\Cellwise\Remove Cellwise.lnk"
   Delete "$SMPROGRAMS\Cellwise\Uninstall Cellwise.lnk"
   RMDir "$SMPROGRAMS\Cellwise"
   RMDir "$INSTDIR"
@@ -242,6 +248,7 @@ Section "Uninstall"
     Delete "$INSTDIR\Remove-Cellwise.ps1"
     Delete "$INSTDIR\Uninstall.exe"
     Delete "$SMPROGRAMS\Cellwise\Support.lnk"
+    Delete "$SMPROGRAMS\Cellwise\Remove Cellwise.lnk"
     Delete "$SMPROGRAMS\Cellwise\Uninstall Cellwise.lnk"
     RMDir "$SMPROGRAMS\Cellwise"
     RMDir "$INSTDIR"

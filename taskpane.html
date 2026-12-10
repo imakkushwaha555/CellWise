@@ -52,4 +52,11 @@
  <p><a href="https://github.com/imakkushwaha555/CellWise/issues" target="_blank" rel="noopener">Send feedback on GitHub</a></p>
  <footer><small>Not affiliated with or endorsed by Microsoft.</small></footer>
  <script src="taskpane.js"></script>
+ <script>
+  // Offline-first: register a service worker that caches the task pane files
+  // after the first successful load. Subsequent launches work offline.
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+ </script>
 </body></html>

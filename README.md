@@ -7,7 +7,7 @@ Excel-style A1 formulas for tables in Microsoft Word, without helper rows or col
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f2343.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/imakkushwaha555/CellWise/total)](https://github.com/imakkushwaha555/CellWise/releases)
 
-> **Setup status:** Release v1.0.0 is available on GitHub. The project owner tested the ZIP and Windows installer routes in Microsoft 365 and Word 2021 through a shared-folder catalog. Microsoft documents this catalog route for testing only, not production deployment; see the installation guide before choosing a route.
+> **Setup status:** Release v1.0.1 is available on GitHub with `Cellwise-Setup-1.0.1.exe` and `Cellwise-1.0.1.zip`. The project owner tested the ZIP and Windows installer routes in Microsoft 365 and Word 2021 through a shared-folder catalog. Microsoft documents this catalog route for testing only, not production deployment; see the installation guide before choosing a route.
 
 ## What Cellwise does
 
@@ -52,6 +52,14 @@ More examples are in the [cell-reference guide](site/cell-references.html).
 ## Install and test
 
 **Important:** the project owner tested installation and formulas in Microsoft 365 and Word 2021 using both the ZIP and Windows installer routes. In a live Word session during this update, `=SUM(B2:B3)` in cell B4 displayed `30`. Cellwise requires WordApi 1.3. Microsoft's API reference lists that requirement set in Word 2016 version 1612 (build 7668.1000), but the manifest validator reports Word 2019 or later on Windows and Cellwise has not been tested in Word 2016; treat Word 2016 compatibility as unverified. The Windows installer and shared-folder catalog route are for testing, not production deployment. See the [installation guide](site/install.html) and [Word version compatibility guide](site/older-word-versions.html).
+
+### Offline mode
+
+Cellwise caches the task pane files after the first successful load from GitHub Pages. On subsequent launches, Word loads the cached copy and Cellwise works offline. Formula evaluation has always been local — no document data is sent to any service.
+
+- **First launch:** internet access is required to download the task pane from GitHub Pages.
+- **Later launches:** the cached task pane loads locally; no internet is needed.
+- **Updates:** when a new version is published on GitHub Pages, the next online launch downloads the updated files and caches them.
 
 ### Build from source and sideload for testing
 

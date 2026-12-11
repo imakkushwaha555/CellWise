@@ -8,6 +8,8 @@ Cellwise is an open-source Word add-in for A1-style formulas in document tables.
 
 The project-owner-tested Windows installation path is described in the [step-by-step installation guide](https://imakkushwaha555.github.io/CellWise/install.html). It uses Microsoft's shared-folder trusted catalog, which is intended for testing and is not supported for production.
 
+Release v1.0.1 is available on GitHub with `Cellwise-Setup-1.0.1.exe` and `Cellwise-1.0.1.zip`.
+
 For compatibility details and the built-in formula alternative on older Word builds, see the [Word version compatibility guide](https://imakkushwaha555.github.io/CellWise/older-word-versions.html). For the ZIP route, extract the package to a folder, share that folder, register its UNC path under **File > Options > Trust Center > Trust Center Settings > Trusted Add-in Catalogs**, enable **Show in Menu**, then reopen Word and add Cellwise from **Home > Add-ins > More Add-ins > SHARED FOLDER**. In some Word builds the dialog is opened through **Advanced** instead.
 
 The project owner tested the ZIP and installer routes in Word 2021 and Microsoft 365. The Windows installer prototype accepts an existing UNC share and registers it for the current user; it does not create the share.
